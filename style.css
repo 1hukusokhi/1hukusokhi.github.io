@@ -1,0 +1,694 @@
+/* =========================================================
+   ARDATAMA LAW FIRM — STYLESHEET LENGKAP
+   BACKGROUND MOVING GOLD DI NAVIGASI + BENDERA BILINGUAL
+   ========================================================= */
+:root {
+  --bg-cream: #F9F6F0;
+  --bg-cream-alt: #EFE9DD;
+  --card-white: #FFFFFF;
+  --navy-dark: #0A1324;
+  --navy-text: #0E192D;
+  --body-text: #333D4D;
+  --gold-accent: #B5892E;
+  --gold-bright: #D4AF37;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--body-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   1. HEADER DENGAN BACKGROUND TEMPLATE EMAS BERGERAK
+   ========================================================= */
+.main-header {
+  position: relative;
+  z-index: 100;
+  overflow: hidden;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+/* Animasi Template Gradasi Emas-Cokelat-Navy Bergerak di Belakang Logo & Navigasi */
+.animated-nav-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, #D4AF37, #8C6D1F, #1E2D4A, #B5892E, #2C2618);
+  background-size: 350% 350%;
+  animation: movingGoldWave 8s ease infinite;
+  z-index: 0;
+}
+
+@keyframes movingGoldWave {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-box {
+  width: 46px;
+  height: 46px;
+  background: var(--navy-dark);
+  color: var(--gold-bright);
+  border: 2px solid #FFFFFF;
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.brand-text h1 {
+  font-size: 18px;
+  color: #FFFFFF;
+  letter-spacing: 0.8px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.brand-text span {
+  font-size: 12.5px;
+  color: #FFF3D1;
+  font-weight: 700;
+  display: block;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Tombol Hamburger HP/Android */
+.menu-toggle {
+  display: none;
+  background: var(--navy-dark);
+  color: var(--gold-bright);
+  border: 1.5px solid #FFFFFF;
+  font-size: 22px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.nav-menu-container {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15.5px;
+  transition: 0.3s;
+  padding-bottom: 4px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #FFE48F;
+  border-bottom: 2px solid #FFE48F;
+}
+
+/* =========================================================
+   2. HURUF YANG BERJALAN (MARQUEE)
+   ========================================================= */
+.running-text-bar {
+  position: relative;
+  z-index: 2;
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1.5px solid var(--gold-accent);
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.running-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 22s linear infinite;
+  color: #F9F6F0;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.4px;
+}
+
+@keyframes marquee {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-100%, 0); }
+}
+
+/* =========================================================
+   3. BAR BILINGUAL & BENDERA (DI BAWAH HURUF BERJALAN)
+   ========================================================= */
+.bilingual-bar {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-cream);
+  padding: 8px 20px;
+  border-bottom: 1px solid rgba(181, 137, 46, 0.35);
+}
+
+.lang-switch {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--navy-text);
+  color: var(--navy-text);
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  background: var(--navy-text);
+  color: var(--gold-bright);
+  border-color: var(--gold-accent);
+}
+
+/* Ikon Bendera Indonesia & Inggris */
+.flag-icon {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+/* Bendera Indonesia (Merah di atas, Putih di bawah) */
+.flag-id {
+  background: linear-gradient(180deg, #CE1126 50%, #FFFFFF 50%);
+}
+
+/* Bendera Inggris (Union Jack) */
+.flag-en {
+  background-color: #012169;
+  background-image:
+    linear-gradient(90deg, transparent 42%, #FFFFFF 42%, #FFFFFF 58%, transparent 58%),
+    linear-gradient(180deg, transparent 36%, #FFFFFF 36%, #FFFFFF 64%, transparent 64%),
+    linear-gradient(90deg, transparent 45%, #C8102E 45%, #C8102E 55%, transparent 55%),
+    linear-gradient(180deg, transparent 41%, #C8102E 41%, #C8102E 59%, transparent 59%);
+}
+
+/* =========================================================
+   4. HERO SECTION (TAGLINE & HEADLINE UTAMA)
+   ========================================================= */
+.hero-section {
+  padding: 55px 20px 65px;
+  text-align: center;
+  background: radial-gradient(circle at center, #FFFFFF 0%, var(--bg-cream) 85%);
+}
+
+.hero-container {
+  max-width: 960px;
+  margin: auto;
+}
+
+.tagline-small {
+  color: var(--gold-accent);
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 18px;
+  display: inline-block;
+  padding: 6px 18px;
+  border: 1.5px solid var(--gold-accent);
+  border-radius: 25px;
+  background: #FFFFFF;
+}
+
+.headline-main {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--navy-text);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+
+.headline-sub {
+  color: var(--body-text);
+  max-width: 750px;
+  margin: 0 auto 28px auto;
+  font-size: 16.5px;
+  font-weight: 500;
+}
+
+.btn-gold {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--navy-text), #1D3156);
+  color: #FFFFFF;
+  padding: 15px 34px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1.5px solid var(--gold-accent);
+  box-shadow: 0 6px 20px rgba(14, 25, 45, 0.25);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background: var(--gold-accent);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   5. BINGKAI GAMBAR BERGERAK (5 FOTO DOKUMENTASI)
+   ========================================================= */
+.gallery-section {
+  padding: 50px 20px;
+  background: var(--bg-cream-alt);
+  border-top: 1px solid rgba(181, 137, 46, 0.3);
+  border-bottom: 1px solid rgba(181, 137, 46, 0.3);
+  text-align: center;
+}
+
+.section-title {
+  font-size: 27px;
+  color: var(--navy-text);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.photo-slider-frame {
+  max-width: 880px;
+  margin: 22px auto 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 3px solid var(--gold-accent);
+  box-shadow: 0 10px 28px rgba(14, 25, 45, 0.16);
+  height: 380px;
+  background: var(--navy-text);
+}
+
+.slides-track {
+  display: flex;
+  transition: transform 0.7s ease-in-out;
+  height: 100%;
+}
+
+.slide-item {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(10, 19, 36, 0.95));
+  padding: 25px 18px 14px;
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+/* =========================================================
+   6. SUSUNAN FOKUS LAYANAN & KARTU
+   ========================================================= */
+.content-section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.card {
+  background: var(--card-white);
+  border: 1px solid rgba(181, 137, 46, 0.45);
+  border-top: 4px solid var(--navy-text);
+  padding: 26px;
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(14, 25, 45, 0.06);
+  transition: 0.3s;
+}
+
+.card:hover {
+  border-top-color: var(--gold-accent);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  color: var(--navy-text);
+  margin-bottom: 10px;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+
+.card p {
+  color: var(--body-text);
+  font-size: 14.5px;
+}
+
+/* =========================================================
+   7. BAR KONTAK WHATSAPP AKTIF & MEDIA SOSIAL
+   ========================================================= */
+.social-contact-bar {
+  background: var(--card-white);
+  border-top: 2px solid var(--gold-accent);
+  padding: 35px 20px;
+}
+
+.social-container {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.wa-direct-box,
+.social-links-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wa-label,
+.social-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy-text);
+}
+
+.btn-wa-active {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1E8E3E;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(30, 142, 62, 0.3);
+  transition: 0.3s;
+}
+
+.btn-wa-active:hover {
+  background: #166E2F;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.soc-btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.soc-btn.fb { background: #1877F2; }
+.soc-btn.ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+.soc-btn.tt { background: #111111; }
+
+.soc-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   8. STATISTIK KUNJUNGAN
+   ========================================================= */
+.stats-section {
+  background: var(--navy-text);
+  border-top: 3px solid var(--gold-accent);
+  border-bottom: 3px solid var(--gold-accent);
+  padding: 40px 20px;
+}
+
+.stats-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.stat-box h4 {
+  font-size: 30px;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+  font-weight: 800;
+}
+
+.stat-box span {
+  font-size: 14px;
+  color: #F9F6F0;
+}
+
+/* =========================================================
+   9. FORM KONTAK (UNTUK HALAMAN KONTAK.HTML)
+   ========================================================= */
+.contact-form {
+  max-width: 650px;
+  margin: 30px auto 0 auto;
+  background: var(--card-white);
+  padding: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-accent);
+  box-shadow: 0 8px 25px rgba(14, 25, 45, 0.08);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--navy-text);
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-cream);
+  border: 1px solid #C8BEB0;
+  color: var(--navy-text);
+  border-radius: 6px;
+  font-size: 14.5px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold-accent);
+  background: #FFFFFF;
+}
+
+/* =========================================================
+   10. FOOTER
+   ========================================================= */
+footer {
+  background: var(--navy-dark);
+  padding: 40px 20px 20px;
+  text-align: center;
+}
+
+.footer-info h4 {
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.footer-info p {
+  color: #CBD5E1;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.copyright {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #1E293B;
+  font-size: 13px;
+  color: #94A3B8;
+}
+
+/* =========================================================
+   11. PROPORSIONAL UNTUK HP & ANDROID
+   ========================================================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu-container {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    background: rgba(10, 19, 36, 0.96);
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--gold-accent);
+  }
+
+  .nav-menu-container.show {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .lang-switch {
+    justify-content: center;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+  }
+
+  .brand-text span {
+    font-size: 11px;
+  }
+
+  .headline-main {
+    font-size: 24px;
+  }
+
+  .btn-gold {
+    width: 100%;
+    text-align: center;
+  }
+
+  .photo-slider-frame {
+    height: 220px;
+  }
+
+  .social-container {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .btn-wa-active {
+    width: 100%;
+  }
+
+  .soc-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
+/* Pastikan wadah lingkaran memotong bagian foto yang berlebih */
+.nama-class-lingkaran-anda {
+  overflow: hidden;
+  padding: 0; /* Hapus jarak dalam jika ada */
+  border: 2px solid #C5A059; /* Opsional: bingkai tipis emas agar makin rapi */
+}
+
+/* Atur agar foto pas di tengah lingkaran */
+.foto-bulat {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mencegah foto gepeng */
+  object-position: top center; /* Agar wajah/kepala tidak terpotong */
+  display: block;
+}

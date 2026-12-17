@@ -1,0 +1,133 @@
+:root {
+  --cream: #F9F6F0;
+  --cream-alt: #EFE9DD;
+  --navy: #0E192D;
+  --navy-dark: #0A1324;
+  --gold: #B5892E;
+  --gold-bright: #D4AF37;
+  --text: #333D4D;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; background: var(--cream); color: var(--text); line-height: 1.55; }
+
+/* HEADER & ANIMASI BACKGROUND */
+.main-header { position: relative; overflow: hidden; border-bottom: 2px solid var(--gold); width: 100%; }
+.animated-nav-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(120deg, #D4AF37, #8C6D1F, #1E2D4A, #B5892E, #2C2618);
+  background-size: 350% 350%; animation: goldWave 8s ease infinite;
+}
+@keyframes goldWave { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* LOGO & NAVIGASI MASUK KE DALAM (960px) */
+.navbar { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-box { width: 40px; height: 40px; background: var(--navy-dark); color: var(--gold-bright); border: 2px solid #FFF; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; border-radius: 6px; flex-shrink: 0; }
+.brand-text h1 { font-size: 16px; color: #FFF; font-weight: 800; letter-spacing: 0.4px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.brand-text span { font-size: 11px; color: #FFF3D1; font-weight: 600; display: block; }
+.menu-toggle { display: none; background: var(--navy-dark); color: var(--gold-bright); border: 1.5px solid #FFF; font-size: 20px; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a { color: #FFF; text-decoration: none; font-weight: 700; font-size: 13.5px; padding-bottom: 3px; text-shadow: 0 1px 3px rgba(0,0,0,0.5); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: #FFE48F; border-bottom: 2px solid #FFE48F; }
+
+/* MARQUEE & BILINGUAL */
+.running-text-bar { position: relative; z-index: 2; background: var(--navy-dark); border-bottom: 1.5px solid var(--gold); padding: 6px 0; overflow: hidden; white-space: nowrap; width: 100%; }
+.running-text { display: inline-block; padding-left: 30%; animation: marquee 20s linear infinite; color: #F9F6F0; font-size: 12.5px; font-weight: 600; }
+@keyframes marquee { 0% { transform: translate(0,0); } 100% { transform: translate(-100%,0); } }
+.bilingual-bar { position: relative; z-index: 5; background: var(--cream); padding: 8px 20px; border-bottom: 1px solid rgba(181,137,46,0.3); width: 100%; }
+.lang-switch { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-end; gap: 8px; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1.5px solid var(--navy); color: var(--navy); padding: 4px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+.lang-btn.active { background: var(--navy); color: var(--gold-bright); }
+.flag { width: 16px; height: 11px; border: 1px solid #999; display: inline-block; }
+.flag-id { background: linear-gradient(180deg, #CE1126 50%, #FFF 50%); }
+.flag-en { background: #012169; background-image: linear-gradient(90deg, transparent 42%, #FFF 42%, #FFF 58%, transparent 58%), linear-gradient(180deg, transparent 36%, #FFF 36%, #FFF 64%, transparent 64%), linear-gradient(90deg, transparent 46%, #C8102E 46%, #C8102E 54%, transparent 54%), linear-gradient(180deg, transparent 42%, #C8102E 42%, #C8102E 58%, transparent 58%); }
+
+/* BANNER JUDUL */
+.banner { padding: 38px 20px 28px; text-align: center; background: radial-gradient(circle, #FFF 0%, var(--cream) 85%); border-bottom: 1px solid rgba(181,137,46,0.3); width: 100%; }
+.tag { color: var(--gold); font-size: 10.5px; letter-spacing: 1.2px; font-weight: 800; padding: 5px 14px; border: 1.5px solid var(--gold); border-radius: 20px; background: #FFF; display: inline-block; margin-bottom: 12px; }
+.banner h2 { font-size: 24px; color: var(--navy); font-weight: 800; max-width: 760px; margin: 0 auto 10px; }
+.banner p { max-width: 680px; margin: 0 auto; font-size: 14px; color: #475569; }
+
+/* KARTU TIM ADVOKAT ELEGAN */
+.container { max-width: 960px; width: 100%; margin: 0 auto; padding: 35px 20px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: 100%; }
+.card {
+  width: 100%; background: #FFF; border: 1px solid rgba(181,137,46,0.4); border-top: 4px solid var(--navy);
+  border-radius: 10px; padding: 18px 12px; text-align: center;
+  box-shadow: 0 5px 16px rgba(14,25,45,0.06);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(14,25,45,0.12); }
+.card.top { border-top-color: var(--gold); background: linear-gradient(180deg, #FFF 0%, #FCF8EE 100%); }
+
+/* BINGKAI PAS FOTO 4x6 & HURUF RAPI */
+.avatar { width: 82px; height: 123px; margin: 0 auto 12px; border-radius: 7px; background: var(--navy); border: 2px solid var(--gold); overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.3s ease; }
+.card:hover .avatar img { transform: scale(1.04); }
+.card h3 { font-size: 13.5px; color: var(--navy); font-weight: 800; margin-bottom: 3px; }
+.role { font-size: 10px; color: var(--gold); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.3px; }
+.bio { font-size: 11.5px; line-height: 1.45; margin-bottom: 12px; color: #475569; }
+.badge { background: var(--cream-alt); color: var(--navy); border: 1px solid var(--gold); font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 4px; display: inline-block; }
+
+/* SERTIFIKAT & CTA WHATSAPP */
+.cert-sec { background: var(--cream-alt); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 38px 20px; text-align: center; width: 100%; }
+.cert-sec h3 { font-size: 22px; color: var(--navy); font-weight: 800; margin-bottom: 8px; }
+.cert-grid { max-width: 960px; width: 100%; margin: 22px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cert-item { background: #FFF; border: 1.5px solid var(--gold); border-radius: 10px; padding: 18px 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.cert-item h4 { color: var(--navy); font-size: 13.5px; margin: 8px 0 5px; }
+.cert-item p { font-size: 11.5px; color: #475569; }
+
+.wa-bar { background: var(--navy); padding: 28px 20px; text-align: center; color: #FFF; width: 100%; }
+.wa-bar h3 { color: var(--gold-bright); margin-bottom: 12px; font-size: 18px; }
+.btn-wa { display: inline-block; background: #1E8E3E; color: #FFF; padding: 11px 24px; border-radius: 7px; text-decoration: none; font-weight: 800; font-size: 14px; transition: background 0.2s; }
+.btn-wa:hover { background: #167330; }
+
+footer { background: var(--navy-dark); padding: 26px 20px; text-align: center; color: #CBD5E1; font-size: 12.5px; border-top: 2px solid var(--gold); width: 100%; }
+footer h4 { color: var(--gold-bright); margin-bottom: 5px; font-size: 15.5px; }
+
+/* RESPONSIF TABLET & HP */
+@media (max-width: 960px) {
+  .team-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .navbar { flex-wrap: wrap; padding: 12px 15px; }
+  .menu-toggle { display: block; }
+  .nav-menu-container { display: none; width: 100%; background: var(--navy-dark); padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid var(--gold); }
+  .nav-menu-container.show { display: block; }
+  .nav-links { flex-direction: column; gap: 10px; text-align: center; }
+  .banner { padding: 30px 16px 24px; }
+  .banner h2 { font-size: 20px; }
+  .container, .cert-sec { padding: 28px 16px; }
+  .team-grid, .cert-grid { grid-template-columns: 1fr; }
+  .btn-wa { width: 100%; }
+}
+.cert-item h4 { color: var(--navy); font-size: 13.5px; margin: 8px 0 5px; }
+.cert-item p { font-size: 11.5px; color: #475569; }
+
+.wa-bar { background: var(--navy); padding: 28px 20px; text-align: center; color: #FFF; width: 100%; }
+.wa-bar h3 { color: var(--gold-bright); margin-bottom: 12px; font-size: 18px; }
+.btn-wa { display: inline-block; background: #1E8E3E; color: #FFF; padding: 11px 24px; border-radius: 7px; text-decoration: none; font-weight: 800; font-size: 14px; transition: background 0.2s; }
+.btn-wa:hover { background: #167330; }
+
+footer { background: var(--navy-dark); padding: 26px 20px; text-align: center; color: #CBD5E1; font-size: 12.5px; border-top: 2px solid var(--gold); width: 100%; }
+footer h4 { color: var(--gold-bright); margin-bottom: 5px; font-size: 15.5px; }
+
+/* RESPONSIF TABLET & HP */
+@media (max-width: 960px) {
+  .team-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .navbar { flex-wrap: wrap; padding: 12px 15px; }
+  .menu-toggle { display: block; }
+  .nav-menu-container { display: none; width: 100%; background: var(--navy-dark); padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid var(--gold); }
+  .nav-menu-container.show { display: block; }
+  .nav-links { flex-direction: column; gap: 10px; text-align: center; }
+  .banner { padding: 30px 16px 24px; }
+  .banner h2 { font-size: 20px; }
+  .container, .cert-sec { padding: 28px 16px; }
+  .team-grid, .cert-grid { grid-template-columns: 1fr; }
+  .btn-wa { width: 100%; }
+}

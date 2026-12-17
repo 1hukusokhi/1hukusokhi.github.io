@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Profil Firma — Ardatama Law Firm</title>
+  <style>
+    :root { --cream: #F9F6F0; --cream-alt: #EFE9DD; --navy: #0E192D; --navy-dark: #0A1324; --gold: #B5892E; --gold-bright: #D4AF37; --text: #333D4D; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+    /* HEADER & ANIMASI BACKGROUND */
+    .main-header { position: relative; overflow: hidden; border-bottom: 2px solid var(--gold); }
+    .animated-nav-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(120deg, #D4AF37, #8C6D1F, #1E2D4A, #B5892E, #2C2618);
+      background-size: 350% 350%; animation: goldWave 8s ease infinite;
+    }
+    @keyframes goldWave { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .navbar { position: relative; z-index: 2; max-width: 1200px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-box { width: 45px; height: 45px; background: var(--navy-dark); color: var(--gold-bright); border: 2px solid #FFF; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .brand-text h1 { font-size: 18px; color: #FFF; font-weight: 800; text-shadow: 0 2px 5px rgba(0,0,0,0.6); }
+    .brand-text span { font-size: 12px; color: #FFF3D1; font-weight: 700; display: block; }
+    .menu-toggle { display: none; background: var(--navy-dark); color: var(--gold-bright); border: 1.5px solid #FFF; font-size: 20px; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+    .nav-links { list-style: none; display: flex; gap: 22px; }
+    .nav-links a { color: #FFF; text-decoration: none; font-weight: 700; font-size: 15px; padding-bottom: 3px; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+    .nav-links a:hover, .nav-links a.active { color: #FFE48F; border-bottom: 2px solid #FFE48F; }
+
+    /* MARQUEE & BILINGUAL */
+    .running-text-bar { position: relative; z-index: 2; background: var(--navy-dark); border-bottom: 1.5px solid var(--gold); padding: 7px 0; overflow: hidden; white-space: nowrap; }
+    .running-text { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; color: #F9F6F0; font-size: 13.5px; font-weight: 600; }
+    @keyframes marquee { 0% { transform: translate(0,0); } 100% { transform: translate(-100%,0); } }
+    .bilingual-bar { position: relative; z-index: 2; background: var(--cream); padding: 8px 20px; border-bottom: 1px solid rgba(181,137,46,0.35); }
+    .lang-switch { max-width: 1200px; margin: auto; display: flex; justify-content: flex-end; gap: 8px; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1.5px solid var(--navy); color: var(--navy); padding: 4px 11px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lang-btn.active { background: var(--navy); color: var(--gold-bright); }
+    .flag { width: 18px; height: 12px; border: 1px solid #999; display: inline-block; }
+    .flag-id { background: linear-gradient(180deg, #CE1126 50%, #FFF 50%); }
+    .flag-en { background: #012169; background-image: linear-gradient(90deg, transparent 42%, #FFF 42%, #FFF 58%, transparent 58%), linear-gradient(180deg, transparent 36%, #FFF 36%, #FFF 64%, transparent 64%), linear-gradient(90deg, transparent 46%, #C8102E 46%, #C8102E 54%, transparent 54%), linear-gradient(180deg, transparent 42%, #C8102E 42%, #C8102E 58%, transparent 58%); }
+
+    /* HERO BANNER PROFIL */
+    .banner { padding: 50px 20px 40px; text-align: center; background: radial-gradient(circle, #FFF 0%, var(--cream) 85%); border-bottom: 1px solid rgba(181,137,46,0.3); }
+    .tag { color: var(--gold); font-size: 11.5px; letter-spacing: 1.5px; font-weight: 800; padding: 5px 16px; border: 1.5px solid var(--gold); border-radius: 20px; background: #FFF; display: inline-block; margin-bottom: 12px; }
+    .banner h2 { font-size: 32px; color: var(--navy); font-weight: 800; max-width: 850px; margin: 0 auto 12px; line-height: 1.25; }
+    .banner p { max-width: 760px; margin: auto; font-size: 16px; }
+
+    /* KONTEN PROFIL & NARASI HUKUM */
+    .container { max-width: 1150px; margin: auto; padding: 45px 20px; }
+    .about-card { background: #FFF; border: 1px solid rgba(181,137,46,0.45); border-left: 6px solid var(--gold); border-radius: 12px; padding: 34px; box-shadow: 0 8px 24px rgba(14,25,45,0.06); margin-bottom: 35px; }
+    .about-card h3 { font-size: 23px; color: var(--navy); margin-bottom: 14px; font-weight: 800; }
+    .about-card p { font-size: 15.5px; margin-bottom: 14px; text-align: justify; }
+
+    /* VISI & MISI */
+    .vm-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 26px; margin-bottom: 40px; }
+    .vm-box { background: #FFF; border: 1px solid rgba(181,137,46,0.45); border-top: 5px solid var(--navy); border-radius: 12px; padding: 30px; box-shadow: 0 6px 20px rgba(14,25,45,0.06); }
+    .vm-box.visi { background: linear-gradient(145deg, var(--navy), #1A2D4F); color: #FFF; border-top-color: var(--gold-bright); }
+    .vm-box.visi h3 { color: var(--gold-bright); }
+    .vm-box.visi p { font-size: 16.5px; color: #F1F5F9; font-style: italic; }
+    .vm-box h3 { font-size: 22px; color: var(--navy); margin-bottom: 14px; font-weight: 800; }
+    .misi-list { padding-left: 20px; }
+    .misi-list li { margin-bottom: 10px; font-size: 15px; }
+
+    /* NILAI-NILAI UTAMA (CORE VALUES) */
+    .sec-title { text-align: center; font-size: 26px; color: var(--navy); font-weight: 800; margin-bottom: 24px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 45px; }
+    .val-card { background: #FFF; border: 1px solid rgba(181,137,46,0.45); border-bottom: 4px solid var(--gold); border-radius: 10px; padding: 26px 22px; text-align: center; box-shadow: 0 6px 18px rgba(14,25,45,0.05); }
+    .val-icon { width: 50px; height: 50px; margin: 0 auto 12px; border-radius: 50%; background: var(--navy); color: var(--gold-bright); font-size: 22px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--gold); }
+    .val-card h4 { font-size: 18px; color: var(--navy); margin-bottom: 8px; font-weight: 800; }
+    .val-card p { font-size: 14.5px; }
+
+    /* LEGALITAS & IDENTITAS PERUSAHAAN */
+    .legal-section { background: var(--cream-alt); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding: 50px 20px; }
+    .legal-card { max-width: 950px; margin: auto; background: #FFF; border: 2px solid var(--gold); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(14,25,45,0.08); }
+    .legal-header { background: var(--navy); color: #FFF; padding: 18px 25px; text-align: center; }
+    .legal-header h3 { color: var(--gold-bright); font-size: 21px; letter-spacing: 0.6px; }
+    .legal-table { width: 100%; border-collapse: collapse; }
+    .legal-table td { padding: 14px 22px; border-bottom: 1px solid #EFE9DD; font-size: 14.5px; vertical-align: top; }
+    .legal-table tr:last-child td { border-bottom: none; }
+    .legal-table td:first-child { width: 32%; font-weight: 800; color: var(--navy); background: #FCF9F2; }
+    .legal-table td:last-child { font-weight: 600; color: var(--text); }
+
+    footer { background: var(--navy-dark); padding: 32px 20px; text-align: center; color: #CBD5E1; font-size: 13.5px; }
+    footer h4 { color: var(--gold-bright); margin-bottom: 6px; font-size: 17px; }
+
+    @media (max-width: 850px) {
+      .vm-grid, .values-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .navbar { flex-wrap: wrap; }
+      .menu-toggle { display: block; }
+      .nav-menu-container { display: none; width: 100%; background: var(--navy-dark); padding: 14px; margin-top: 10px; border-radius: 8px; border: 1px solid var(--gold); }
+      .nav-menu-container.show { display: block; }
+      .nav-links { flex-direction: column; gap: 10px; text-align: center; }
+      .banner h2 { font-size: 24px; }
+      .about-card, .vm-box { padding: 22px 18px; }
+      .legal-table td { display: block; width: 100% !important; padding: 10px 16px; }
+      .legal-table td:first-child { padding-bottom: 4px; border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="animated-nav-bg"></div>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <div class="logo-box">ALF</div>
+        <div class="brand-text">
+          <h1>ARDATAMA LAW FIRM</h1>
+          <span data-i18n="sub">Jasa Penagihan Secara Hukum</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
+      <div class="nav-menu-container" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="m1">Beranda</a></li>
+          <li><a href="layanan.html" data-i18n="m2">Layanan</a></li>
+          <li><a href="profil.html" class="active" data-i18n="mProf">Profil</a></li>
+          <li><a href="tim-kami.html" data-i18n="m3">Tim Kami</a></li>
+          <li><a href="kontak.html" data-i18n="m4">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="running-text-bar">
+      <div class="running-text" data-i18n="mq">Selamat Datang di Website Penagihan Hukum yang Terpercaya — Ardatama Law Firm | Solusi Legal Pemulihan Piutang UMKM & Korporasi</div>
+    </div>
+    <div class="bilingual-bar">
+      <div class="lang-switch">
+        <button id="btn-id" class="lang-btn active" onclick="setLang('id')"><span class="flag flag-id"></span> Indonesia</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')"><span class="flag flag-en"></span> English</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner">
+    <div class="tag" data-i18n="tag">PROFIL FIRMA HUKUM & LEGALITAS RESMI</div>
+    <h2 data-i18n="title">Integritas, Kepastian Hukum, dan Solusi Strategis bagi Keberlanjutan Bisnis Anda</h2>
+    <p data-i18n="subtitle">Mengenal lebih dekat Ardatama Law Firm — Mitra hukum terpercaya sejak tahun 2019 dalam penanganan perkara komersial, penagihan piutang hukum, PKPU, dan kepailitan.</p>
+  </section>
+
+  <section class="container">
+    <div class="about-card">
+      <h3 data-i18n="aboutTitle">Tentang Ardatama Law Firm</h3>
+      <p data-i18n="aboutP1">
+        <strong>Ardatama Law Firm</strong> adalah Kantor Advokat dan Konsultan Hukum profesional yang didirikan di Jakarta pada tahun 2019 untuk memberikan jasa pelayanan hukum kepada masyarakat maupun badan hukum, baik yang bersifat litigasi maupun non-litigasi secara cepat, praktis, dan efisien dengan menekankan pada etos kerja tinggi, profesionalitas, dan tanggung jawab penuh.
+      </p>
+      <p data-i18n="aboutP2">
+        Ardatama Law Firm didirikan dengan visi untuk menghadirkan standar pelayanan hukum yang profesional, responsif, dan berintegritas tinggi. Didukung oleh tim advokat dan konsultan hukum yang berdedikasi, kami menangani berbagai kebutuhan hukum secara komprehensif—mulai dari pendampingan hukum korporasi (<em>corporate law</em>), penyusunan dan peninjauan kontrak bisnis, penagihan piutang secara hukum (<em>legal debt recovery &amp; somasi</em>), hingga penyelesaian sengketa perdata, PKPU, dan litigasi di pengadilan.
+      </p>
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-box visi">
+        <h3 data-i18n="visiTitle">&#9878; Visi Kami</h3>
+        <p data-i18n="visiDesc">
+          "Menjadi firma hukum terpercaya dan terdepan dalam memberikan solusi hukum yang strategis, berintegritas, serta berdampak nyata bagi kepastian hukum dan pertumbuhan bisnis klien."
+        </p>
+      </div>
+      <div class="vm-box">
+        <h3 data-i18n="misiTitle">&#128220; Misi Kami</h3>
+        <ol class="misi-list">
+          <li data-i18n="misi1">Memberikan pendampingan hukum yang cepat, akurat, dan terukur sesuai dengan koridor peraturan perundang-undangan yang berlaku.</li>
+          <li data-i18n="misi2">Mengedepankan langkah-langkah preventif melalui tata kelola kontrak dan kepatuhan hukum (<em>compliance</em>) untuk meminimalkan risiko sengketa di masa depan.</li>
+          <li data-i18n="misi3">Menyelesaikan setiap sengketa klien secara efektif dan bermartabat, baik melalui jalur negosiasi/non-litigasi maupun pembelaan tegas di muka pengadilan.</li>
+          <li data-i18n="misi4">Menjaga kerahasiaan, kepercayaan, dan kepentingan terbaik klien sebagai prioritas utama dalam setiap penanganan perkara.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sec-title" data-i18n="valTitle">Nilai-Nilai Utama Kami (Core Values)</h3>
+    <div class="values-grid">
+      <div class="val-card">
+        <div class="val-icon">&#9878;</div>
+        <h4 data-i18n="v1Title">Integritas &amp; Profesionalisme</h4>
+        <p data-i18n="v1Desc">Menjunjung tinggi kode etik profesi advokat dan kejujuran dalam memberikan pandangan hukum yang objektif kepada klien.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon">&#9881;</div>
+        <h4 data-i18n="v2Title">Solutif &amp; Strategis</h4>
+        <p data-i18n="v2Desc">Fokus pada penyelesaian masalah yang paling efisien dari segi waktu, biaya, dan risiko hukum.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon">&#128172;</div>
+        <h4 data-i18n="v3Title">Responsif &amp; Transparan</h4>
+        <p data-i18n="v3Desc">Komunikasi yang jelas, lugas, dan terbuka mengenai perkembangan setiap tahapan proses hukum tanpa istilah yang membingungkan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal-section">
+    <div class="legal-card">
+      <div class="legal-header">
+        <h3 data-i18n="legalTitle">IDENTITAS &amp; LEGALITAS RESMI FIRMA HUKUM</h3>
+      </div>
+      <table class="legal-table">
+        <tr>
+          <td data-i18n="lblName">Nama Perusahaan</td>
+          <td>ARDATAMA LAW FIRM (LAW FIRM ARDATAMA &amp; PARTNERS)</td>
+        </tr>
+        <tr>
+          <td data-i18n="lblDeed">Akta Pendirian</td>
+          <td>Nomor 62, Tanggal 21 Februari 2019 — Notaris IMRON, S.H.</td>
+        </tr>
+        <tr>
+          <td>Nomor AHU</td>
+          <td>AHU-0000137-AH.01.22 Tahun 2019</td>
+        </tr>
+        <tr>
+          <td>NIB</td>
+          <td>1223000541386</td>
+        </tr>
+        <tr>
+          <td>NPWP</td>
+          <td>41.650.489.2-418.000</td>
+        </tr>
+        <tr>
+          <td data-i18n="lblOffice">Alamat Kantor (Office)</td>
+          <td>Wisma Bumiputera Lt. 18-02, Jl. Jenderal Sudirman Kav. 75, Jakarta Selatan – 12910</td>
+        </tr>
+        <tr>
+          <td>Phone / WhatsApp</td>
+          <td><a href="https://wa.me" target="_blank" rel="noopener noreferrer" style="color: #1E8E3E; text-decoration: none;">+62 813-8381-1441 (081383811441)</a></td>
+        </tr>
+        <tr>
+          <td>Email Resmi</td>
+          <td><a href="mailto:kantorhukumardatama@gmail.com" style="color: #0E192D; text-decoration: none;">kantorhukumardatama@gmail.com</a></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <h4>ARDATAMA LAW FIRM</h4>
+    <p>Wisma Bumiputera Lt. 18-02, Jl. Jenderal Sudirman Kav. 75, Jakarta Selatan – 12910</p>
+    <p>Phone/WA: +62 813-8381-1441 | Email: kantorhukumardatama@gmail.com</p>
+    <p style="margin-top: 10px; font-size: 12px; color: #94A3B8;">&copy; 2026 Ardatama Law Firm. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const dict = {
+      id: {
+        sub: "Jasa Penagihan Secara Hukum",
+        m1: "Beranda",
+        mProf: "Profil",
+        m2: "Layanan",
+        m3: "Tim Kami",
+        m4: "Kontak",
+        mq: "Selamat Datang di Website Penagihan Hukum yang Terpercaya — Ardatama Law Firm | Solusi Legal Pemulihan Piutang UMKM & Korporasi",
+        tag: "PROFIL FIRMA HUKUM & LEGALITAS RESMI",
+        title: "Integritas, Kepastian Hukum, dan Solusi Strategis bagi Keberlanjutan Bisnis Anda",
+        subtitle: "Mengenal lebih dekat Ardatama Law Firm — Mitra hukum terpercaya sejak tahun 2019 dalam penanganan perkara komersial, penagihan piutang hukum, PKPU, dan kepailitan.",
+        aboutTitle: "Tentang Ardatama Law Firm",
+        aboutP1: "Ardatama Law Firm adalah Kantor Advokat dan Konsultan Hukum profesional yang didirikan di Jakarta pada tahun 2019 untuk memberikan jasa pelayanan hukum kepada masyarakat maupun badan hukum, baik yang bersifat litigasi maupun non-litigasi secara cepat, praktis, dan efisien dengan menekankan pada etos kerja tinggi, profesionalitas, dan tanggung jawab penuh.",
+        aboutP2: "Ardatama Law Firm didirikan dengan visi untuk menghadirkan standar pelayanan hukum yang profesional, responsif, dan berintegritas tinggi. Didukung oleh tim advokat dan konsultan hukum yang berdedikasi, kami menangani berbagai kebutuhan hukum secara komprehensif—mulai dari pendampingan hukum korporasi (corporate law), penyusunan dan peninjauan kontrak bisnis, penagihan piutang secara hukum (legal debt recovery & somasi), hingga penyelesaian sengketa perdata, PKPU, dan litigasi di pengadilan.",
+        visiTitle: "⚖ Visi Kami",
+        visiDesc: '"Menjadi firma hukum terpercaya dan terdepan dalam memberikan solusi hukum yang strategis, berintegritas, serta berdampak nyata bagi kepastian hukum dan pertumbuhan bisnis klien."',
+        misiTitle: "📜 Misi Kami",
+        misi1: "Memberikan pendampingan hukum yang cepat, akurat, dan terukur sesuai dengan koridor peraturan perundang-undangan yang berlaku.",
+        misi2: "Mengedepankan langkah-langkah preventif melalui tata kelola kontrak dan kepatuhan hukum (compliance) untuk meminimalkan risiko sengketa di masa depan.",
+        misi3: "Menyelesaikan setiap sengketa klien secara efektif dan bermartabat, baik melalui jalur negosiasi/non-litigasi maupun pembelaan tegas di muka pengadilan.",
+        misi4: "Menjaga kerahasiaan, kepercayaan, dan kepentingan terbaik klien sebagai prioritas utama dalam setiap penanganan perkara.",
+        valTitle: "Nilai-Nilai Utama Kami (Core Values)",
+        v1Title: "Integritas & Profesionalisme",
+        v1Desc: "Menjunjung tinggi kode etik profesi advokat dan kejujuran dalam memberikan pandangan hukum yang objektif kepada klien.",
+        v2Title: "Solutif & Strategis",
+        v2Desc: "Fokus pada penyelesaian masalah yang paling efisien dari segi waktu, biaya, dan risiko hukum.",
+        v3Title: "Responsif & Transparan",
+        v3Desc: "Komunikasi yang jelas, lugas, dan terbuka mengenai perkembangan setiap tahapan proses hukum tanpa istilah yang membingungkan.",
+        legalTitle: "IDENTITAS & LEGALITAS RESMI FIRMA HUKUM",
+        lblName: "Nama Perusahaan",
+        lblDeed: "Akta Pendirian",
+        lblOffice: "Alamat Kantor (Office)"
+      },
+      en: {
+        sub: "Legal Debt Collection Services",
+        m1: "Home",
+        mProf: "Profile",
+        m2: "Services",
+        m3: "Our Team",
+        m4: "Contact",
+        mq: "Welcome to the Trusted Legal Debt Collection Website — Ardatama Law Firm | Legal Debt Recovery Solutions for SMEs & Corporations",
+        tag: "LAW FIRM PROFILE & OFFICIAL LEGALITY",
+        title: "Integrity, Legal Certainty, and Strategic Solutions for Your Business Continuity",
+        subtitle: "Get to know Ardatama Law Firm — A trusted legal partner since 2019 in commercial disputes, legal debt recovery, PKPU, and bankruptcy proceedings.",
+        aboutTitle: "About Ardatama Law Firm",
+        aboutP1: "Ardatama Law Firm is a professional Advocates and Legal Consultants office established in Jakarta in 2019 to provide legal services to individuals and legal entities—both litigation and non-litigation—swiftly, practically, and efficiently, emphasizing strong work ethic, professionalism, and full accountability.",
+        aboutP2: "Ardatama Law Firm was founded with the vision of delivering professional, responsive, and high-integrity legal standards. Supported by dedicated advocates and legal consultants, we handle comprehensive legal needs—ranging from corporate law advisory, commercial contract drafting and review, legal debt recovery & formal notices (somasi), to civil dispute resolution, PKPU, and court litigation.",
+        visiTitle: "⚖ Our Vision",
+        visiDesc: '"To become a trusted and leading law firm in delivering strategic, high-integrity legal solutions that create tangible impact on legal certainty and client business growth."',
+        misiTitle: "📜 Our Mission",
+        misi1: "Provide fast, accurate, and measured legal representation within the framework of prevailing laws and regulations.",
+        misi2: "Prioritize preventive measures through contract governance and legal compliance to minimize future dispute risks.",
+        misi3: "Resolve every client dispute effectively and with dignity, whether through negotiation/non-litigation or firm advocacy before the court.",
+        misi4: "Uphold client confidentiality, trust, and best interests as the highest priority in every legal matter.",
+        valTitle: "Our Core Values",
+        v1Title: "Integrity & Professionalism",
+        v1Desc: "Upholding the advocate code of ethics and honesty in providing objective legal counsel to clients.",
+        v2Title: "Solution-Oriented & Strategic",
+        v2Desc: "Focusing on the most efficient resolution in terms of time, cost, and legal risk.",
+        v3Title: "Responsive & Transparent",
+        v3Desc: "Clear, straightforward, and open communication regarding the progress of every legal stage without confusing jargon.",
+        legalTitle: "OFFICIAL LAW FIRM IDENTITY & LEGALITY",
+        lblName: "Company Name",
+        lblDeed: "Deed of Establishment",
+        lblOffice: "Office Address"
+      }
+    };
+
+    function setLang(l) {
+      localStorage.setItem('ardatama_lang', l);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[l][el.dataset.i18n]) {
+          el.textContent = dict[l][el.dataset.i18n];
+        }
+      });
+      document.getElementById('btn-id').classList.toggle('active', l === 'id');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLang(localStorage.getItem('ardatama_lang') || 'id');
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('show');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

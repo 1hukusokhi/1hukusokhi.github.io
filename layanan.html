@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Layanan Penagihan Hukum & PKPU — Ardatama Law Firm</title>
+  <style>
+    :root {
+      --bg-cream: #F9F6F0;
+      --bg-cream-alt: #EFE9DD;
+      --card-white: #FFFFFF;
+      --navy-dark: #0A1324;
+      --navy-text: #0E192D;
+      --body-text: #333D4D;
+      --gold-accent: #B5892E;
+      --gold-bright: #D4AF37;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg-cream); color: var(--body-text); line-height: 1.65; overflow-x: hidden; }
+
+    /* HEADER & ANIMASI BACKGROUND NAVIGASI */
+    .main-header { position: relative; z-index: 100; overflow: hidden; border-bottom: 2px solid var(--gold-accent); }
+    .animated-nav-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(120deg, #D4AF37, #8C6D1F, #1E2D4A, #B5892E, #2C2618);
+      background-size: 350% 350%; animation: movingGoldWave 8s ease infinite; z-index: 0;
+    }
+    @keyframes movingGoldWave { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    .navbar { position: relative; z-index: 2; max-width: 1200px; margin: auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-box {
+      width: 46px; height: 46px; background: var(--navy-dark); color: var(--gold-bright);
+      border: 2px solid #FFFFFF; font-weight: 900; font-size: 18px; display: flex;
+      align-items: center; justify-content: center; border-radius: 6px;
+    }
+    .brand-text h1 { font-size: 18px; color: #FFFFFF; letter-spacing: 0.8px; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+    .brand-text span { font-size: 12.5px; color: #FFF3D1; font-weight: 700; display: block; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+
+    .menu-toggle { display: none; background: var(--navy-dark); color: var(--gold-bright); border: 1.5px solid #FFFFFF; font-size: 22px; padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+    .nav-links { list-style: none; display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; padding-bottom: 4px; text-shadow: 0 1px 5px rgba(0,0,0,0.65); }
+    .nav-links a:hover, .nav-links a.active { color: #FFE48F; border-bottom: 2px solid #FFE48F; }
+
+    /* HURUF BERJALAN */
+    .running-text-bar { position: relative; z-index: 2; background: var(--navy-dark); border-top: 1px solid rgba(255,255,255,0.25); border-bottom: 1.5px solid var(--gold-accent); padding: 8px 0; overflow: hidden; white-space: nowrap; }
+    .running-text { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; color: #F9F6F0; font-weight: 600; font-size: 13.5px; }
+    @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+    /* BILINGUAL BENDERA */
+    .bilingual-bar { position: relative; z-index: 2; background: var(--bg-cream); padding: 8px 20px; border-bottom: 1px solid rgba(181, 137, 46, 0.35); }
+    .lang-switch { max-width: 1200px; margin: auto; display: flex; justify-content: flex-end; gap: 10px; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 7px; background: #FFFFFF; border: 1.5px solid var(--navy-text); color: var(--navy-text); padding: 5px 12px; cursor: pointer; border-radius: 5px; font-size: 12.5px; font-weight: 700; }
+    .lang-btn.active, .lang-btn:hover { background: var(--navy-text); color: var(--gold-bright); border-color: var(--gold-accent); }
+    .flag-icon { display: inline-block; width: 20px; height: 14px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.25); }
+    .flag-id { background: linear-gradient(180deg, #CE1126 50%, #FFFFFF 50%); }
+    .flag-en {
+      background-color: #012169;
+      background-image: linear-gradient(90deg, transparent 42%, #FFF 42%, #FFF 58%, transparent 58%), linear-gradient(180deg, transparent 36%, #FFF 36%, #FFF 64%, transparent 64%), linear-gradient(90deg, transparent 45%, #C8102E 45%, #C8102E 55%, transparent 55%), linear-gradient(180deg, transparent 41%, #C8102E 41%, #C8102E 59%, transparent 59%);
+    }
+
+    /* BANNER JUDUL HALAMAN LAYANAN */
+    .page-banner { padding: 55px 20px 45px; text-align: center; background: radial-gradient(circle at center, #FFFFFF 0%, var(--bg-cream) 85%); border-bottom: 1px solid rgba(181, 137, 46, 0.3); }
+    .tagline-small { color: var(--gold-accent); font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 800; margin-bottom: 14px; display: inline-block; padding: 6px 18px; border: 1.5px solid var(--gold-accent); border-radius: 25px; background: #FFFFFF; }
+    .page-title { font-size: 34px; font-weight: 800; color: var(--navy-text); max-width: 850px; margin: 0 auto 14px; line-height: 1.25; }
+    .page-subtitle { color: var(--body-text); max-width: 760px; margin: auto; font-size: 16.5px; }
+
+    /* KARTU LAYANAN MEWAH */
+    .services-wrapper { max-width: 1150px; margin: auto; padding: 55px 20px; }
+    .service-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 28px; }
+    .luxury-card {
+      background: var(--card-white); border: 1px solid rgba(181, 137, 46, 0.45);
+      border-left: 6px solid var(--navy-text); border-radius: 12px; padding: 32px;
+      box-shadow: 0 8px 24px rgba(14, 25, 45, 0.07); transition: 0.3s;
+    }
+    .luxury-card:hover { border-left-color: var(--gold-accent); transform: translateY(-4px); box-shadow: 0 14px 32px rgba(14, 25, 45, 0.12); }
+    .step-badge { display: inline-block; background: var(--navy-text); color: var(--gold-bright); font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 4px; margin-bottom: 12px; letter-spacing: 0.8px; }
+    .luxury-card h3 { font-size: 22px; color: var(--navy-text); margin-bottom: 12px; font-weight: 800; }
+    .luxury-card p { font-size: 15px; color: var(--body-text); margin-bottom: 18px; }
+    .benefit-list { list-style: none; border-top: 1px solid #EAE2D3; padding-top: 15px; }
+    .benefit-list li { font-size: 14px; color: var(--navy-text); font-weight: 600; margin-bottom: 8px; padding-left: 22px; position: relative; }
+    .benefit-list li::before { content: "✦"; color: var(--gold-accent); position: absolute; left: 0; font-weight: bold; }
+
+    /* KEUNGGULAN & CTA */
+    .cta-box {
+      max-width: 1110px; margin: 10px auto 60px; background: linear-gradient(135deg, var(--navy-text), #1A2C4E);
+      border: 2px solid var(--gold-accent); border-radius: 14px; padding: 45px 30px; text-align: center; color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(14, 25, 45, 0.25);
+    }
+    .cta-box h3 { font-size: 28px; color: var(--gold-bright); margin-bottom: 12px; }
+    .cta-box p { max-width: 720px; margin: 0 auto 26px; color: #E2E8F0; font-size: 16px; }
+    .cta-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .btn-wa { background: #1E8E3E; color: #FFFFFF; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 15.5px; }
+    .btn-form { background: var(--gold-accent); color: #FFFFFF; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 15.5px; }
+
+    /* FOOTER */
+    footer { background: var(--navy-dark); padding: 40px 20px 20px; text-align: center; border-top: 3px solid var(--gold-accent); }
+    .footer-info h4 { color: var(--gold-bright); margin-bottom: 8px; font-size: 18px; }
+    .footer-info p { color: #CBD5E1; font-size: 14px; margin-bottom: 6px; }
+    .copyright { margin-top: 20px; padding-top: 15px; border-top: 1px solid #1E293B; font-size: 13px; color: #94A3B8; }
+
+    /* RESPONSIVE HP / ANDROID */
+    @media (max-width: 768px) {
+      .navbar { flex-wrap: wrap; }
+      .menu-toggle { display: block; }
+      .nav-menu-container { display: none; width: 100%; background: rgba(10, 19, 36, 0.96); padding: 15px; margin-top: 12px; border-radius: 8px; border: 1px solid var(--gold-accent); }
+      .nav-menu-container.show { display: block; }
+      .nav-links { flex-direction: column; width: 100%; gap: 12px; }
+      .page-title { font-size: 25px; }
+      .service-detail-grid { grid-template-columns: 1fr; }
+      .luxury-card { padding: 24px 20px; }
+      .btn-wa, .btn-form { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI -->
+  <header class="main-header">
+    <div class="animated-nav-bg"></div>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <div class="logo-box">ALF</div>
+        <div class="brand-text">
+          <h1>ARDATAMA LAW FIRM</h1>
+          <span data-i18n="brandSub">Jasa Penagihan Secara Hukum</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
+      <div class="nav-menu-container" id="navMenu">
+        <ul class="nav-links">
+          <ul class="nav-links">
+          <li><a href="index.html" data-i18n="navHome">Beranda</a></li>
+          <li><a href="layanan.html" class="active" data-i18n="navServices">Layanan</a></li>
+          <li><a href="profil.html" data-i18n="mProf">Profil</a></li>
+          <li><a href="tim-kami.html" data-i18n="navTeam">Tim Kami</a></li>
+          <li><a href="kontak.html" data-i18n="navContact">Kontak</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="running-text-bar">
+      <div class="running-text" data-i18n="marqueeText">
+        Selamat Datang di Website Penagihan Hukum yang Terpercaya — Ardatama Law Firm | Solusi Legal Pemulihan Piutang UMKM & Korporasi
+      </div>
+    </div>
+
+    <div class="bilingual-bar">
+      <div class="lang-switch">
+        <button id="btn-id" class="lang-btn active" onclick="setLanguage('id')"><span class="flag-icon flag-id"></span> Indonesia</button>
+        <button id="btn-en" class="lang-btn" onclick="setLanguage('en')"><span class="flag-icon flag-en"></span> English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER UTAMA HALAMAN LAYANAN -->
+  <section class="page-banner">
+    <div class="tagline-small" data-i18n="srvTag">STRATEGI PEMULIHAN ASET & HAK TAGIH KREDITUR</div>
+    <h2 class="page-title" data-i18n="srvMainTitle">Ubah Piutang Macet Menjadi Kepastian Pembayaran Melalui Instrumen Hukum Resmi.</h2>
+    <p class="page-subtitle" data-i18n="srvMainSub">
+      Piutang yang tertunggak terlalu lama menggerus arus kas dan menghambat ekspansi usaha Anda. Ardatama Law Firm menghadirkan pendekatan hukum bertahap—mulai dari tekanan diplomatis melalui somasi hingga tindakan eksekutorial di Pengadilan Niaga—tanpa risiko pelanggaran hukum.
+    </p>
+  </section>
+
+  <!-- 4 KARTU LAYANAN MEWAH -->
+  <section class="services-wrapper">
+    <div class="service-detail-grid">
+      <!-- TAHAP 1 -->
+      <div class="luxury-card">
+        <span class="step-badge" data-i18n="badge1">TAHAP 01 — NON-LITIGASI</span>
+        <h3 data-i18n="s1Title">Penagihan Hukum & Somasi Terukur</h3>
+        <p data-i18n="s1Desc">Debitur sering kali mengabaikan penagihan internal perusahaan, namun langsung merespons ketika menerima surat teguran resmi dari kantor advokat. Kami mengambil alih komunikasi penagihan secara elegan, tegas, dan menjaga kehormatan bisnis Anda.</p>
+        <ul class="benefit-list">
+          <li data-i18n="s1b1">Audit kekuatan pembuktian Invoice, PO, Kontrak, dan Bilyet Giro</li>
+          <li data-i18n="s1b2">Penerbitan Somasi Resmi yang memberi peringatan konsekuensi hukum</li>
+          <li data-i18n="s1b3">Penyusunan Perjanjian Perdamaian & Jadwal Pembayaran mengikat</li>
+        </ul>
+      </div>
+
+      <!-- TAHAP 2 -->
+      <div class="luxury-card">
+        <span class="step-badge" data-i18n="badge2">TAHAP 02 — LITIGASI PERDATA</span>
+        <h3 data-i18n="s2Title">Gugatan Wanprestasi & Sita Jaminan Aset</h3>
+        <p data-i18n="s2Desc">Apabila debitur tetap beritikad buruk dan mengulur waktu, kami mengajukan gugatan ke Pengadilan Negeri untuk mengunci aset debitur agar tidak dialihkan kepada pihak lain sebelum utang Anda dilunasi.</p>
+        <ul class="benefit-list">
+          <li data-i18n="s2b1">Gugatan Sederhana (Small Claim Court) untuk penyelesaian cepat piutang UMKM</li>
+          <li data-i18n="s2b2">Gugatan Perdata Biasa untuk nilai sengketa komersial berskala besar</li>
+          <li data-i18n="s2b3">Permohonan Sita Jaminan (Conservatoir Beslag) atas rekening & properti debitur</li>
+        </ul>
+      </div>
+
+      <!-- TAHAP 3 -->
+      <div class="luxury-card">
+        <span class="step-badge" data-i18n="badge3">TAHAP 03 — PENGADILAN NIAGA</span>
+        <h3 data-i18n="s3Title">Pendampingan Permohonan Sidang PKPU</h3>
+        <p data-i18n="s3Desc">Instrumen hukum paling efektif untuk memaksa debitur korporasi maupun perorangan segera membuka kondisi keuangannya dan mengajukan skema pelunasan nyata di bawah pengawasan Hakim Pengawas dan Pengurus.</p>
+        <ul class="benefit-list">
+          <li data-i18n="s3b1">Penyusunan & pendaftaran Permohonan PKPU di Pengadilan Niaga</li>
+          <li data-i18n="s3b2">Mewakili klien dalam Rapat Kreditur, pencocokan piutang, & pemungutan suara</li>
+          <li data-i18n="s3b3">Mengawal pengesahan Perjanjian Perdamaian (Homologasi) yang berkekuatan eksekutorial</li>
+        </ul>
+      </div>
+
+      <!-- TAHAP 4 -->
+      <div class="luxury-card">
+        <span class="step-badge" data-i18n="badge4">TAHAP 04 — EKSEKUSI KEPAILITAN</span>
+        <h3 data-i18n="s4Title">Permohonan Pailit & Pemberesan Boedel</h3>
+        <p data-i18n="s4Desc">Ketika debitur gagal memenuhi kewajiban atau melanggar perdamaian PKPU, kami mendampingi Anda mengajukan permohonan pailit guna memastikan seluruh aset debitur dibereskan secara adil oleh Kurator.</p>
+        <ul class="benefit-list">
+          <li data-i18n="s4b1">Pembuktian syarat kepailitan (utang jatuh tempo & minimal dua kreditur)</li>
+          <li data-i18n="s4b2">Pendaftaran tagihan & pengawalan hak separatis/konkuren di hadapan Kurator</li>
+          <li data-i18n="s4b3">Pengawasan proses lelang & pembagian hasil pemberesan harta pailit</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOTAK AJAKAN KONSULTASI (CTA) -->
+  <div style="padding: 0 20px;">
+    <section class="cta-box">
+      <h3 data-i18n="ctaTitle">Jangan Biarkan Hak Tagih Anda Kedaluwarsa</h3>
+      <p data-i18n="ctaDesc">Konsultasikan posisi dokumen piutang perusahaan atau usaha Anda sekarang. Tim Advokat Ardatama Law Firm siap merancang langkah hukum paling efisien untuk memulihkan dana Anda.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn-wa">&#128222; WhatsApp: +62 813-8381-1441</a>
+        <a href="kontak.html" class="btn-form" data-i18n="ctaFormBtn">Isi Formulir Evaluasi Piutang</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-info">
+      <h4>ARDATAMA LAW FIRM</h4>
+      <p>Spesialis Penagihan Piutang Komersial, Litigasi Perdata, PKPU & Kepailitan</p>
+      <p>Jakarta, Indonesia | WhatsApp Resmi: <a href="https://wa.me" target="_blank" rel="noopener noreferrer" style="color: #D4AF37; text-decoration: none;">+62 813-8381-1441</a></p>
+    </div>
+    <div class="copyright">&copy; 2026 Ardatama Law Firm. All Rights Reserved.</div>
+  </footer>
+
+  <!-- JAVASCRIPT BILINGUAL & MENU HP -->
+  <script>
+    const translations = {
+      id: {
+        brandSub: "Jasa Penagihan Secara Hukum",
+        navHome: "Beranda", navServices: "Layanan", navTeam: "Tim Kami", navContact: "Kontak",
+        marqueeText: "Selamat Datang di Website Penagihan Hukum yang Terpercaya — Ardatama Law Firm | Solusi Legal Pemulihan Piutang UMKM & Korporasi",
+        srvTag: "STRATEGI PEMULIHAN ASET & HAK TAGIH KREDITUR",
+        srvMainTitle: "Ubah Piutang Macet Menjadi Kepastian Pembayaran Melalui Instrumen Hukum Resmi.",
+        srvMainSub: "Piutang yang tertunggak terlalu lama menggerus arus kas dan menghambat ekspansi usaha Anda. Ardatama Law Firm menghadirkan pendekatan hukum bertahap—mulai dari tekanan diplomatis melalui somasi hingga tindakan eksekutorial di Pengadilan Niaga—tanpa risiko pelanggaran hukum.",
+        badge1: "TAHAP 01 — NON-LITIGASI",
+        s1Title: "Penagihan Hukum & Somasi Terukur",
+        s1Desc: "Debitur sering kali mengabaikan penagihan internal perusahaan, namun langsung merespons ketika menerima surat teguran resmi dari kantor advokat. Kami mengambil alih komunikasi penagihan secara elegan, tegas, dan menjaga kehormatan bisnis Anda.",
+        s1b1: "Audit kekuatan pembuktian Invoice, PO, Kontrak, dan Bilyet Giro",
+        s1b2: "Penerbitan Somasi Resmi yang memberi peringatan konsekuensi hukum",
+        s1b3: "Penyusunan Perjanjian Perdamaian & Jadwal Pembayaran mengikat",
+        badge2: "TAHAP 02 — LITIGASI PERDATA",
+        s2Title: "Gugatan Wanprestasi & Sita Jaminan Aset",
+        s2Desc: "Apabila debitur tetap beritikad buruk dan mengulur waktu, kami mengajukan gugatan ke Pengadilan Negeri untuk mengunci aset debitur agar tidak dialihkan kepada pihak lain sebelum utang Anda dilunasi.",
+        s2b1: "Gugatan Sederhana (Small Claim Court) untuk penyelesaian cepat piutang UMKM",
+        s2b2: "Gugatan Perdata Biasa untuk nilai sengketa komersial berskala besar",
+        s2b3: "Permohonan Sita Jaminan (Conservatoir Beslag) atas rekening & properti debitur",
+        badge3: "TAHAP 03 — PENGADILAN NIAGA",
+        s3Title: "Pendampingan Permohonan Sidang PKPU",
+        s3Desc: "Instrumen hukum paling efektif untuk memaksa debitur korporasi maupun perorangan segera membuka kondisi keuangannya dan mengajukan skema pelunasan nyata di bawah pengawasan Hakim Pengawas dan Pengurus.",
+        s3b1: "Penyusunan & pendaftaran Permohonan PKPU di Pengadilan Niaga",
+        s3b2: "Mewakili klien dalam Rapat Kreditur, pencocokan piutang, & pemungutan suara",
+        s3b3: "Mengawal pengesahan Perjanjian Perdamaian (Homologasi) yang berkekuatan eksekutorial",
+        badge4: "TAHAP 04 — EKSEKUSI KEPAILITAN",
+        s4Title: "Permohonan Pailit & Pemberesan Boedel",
+        s4Desc: "Ketika debitur gagal memenuhi kewajiban atau melanggar perdamaian PKPU, kami mendampingi Anda mengajukan permohonan pailit guna memastikan seluruh aset debitur dibereskan secara adil oleh Kurator.",
+        s4b1: "Pembuktian syarat kepailitan (utang jatuh tempo & minimal dua kreditur)",
+        s4b2: "Pendaftaran tagihan & pengawalan hak separatis/konkuren di hadapan Kurator",
+        s4b3: "Pengawasan proses lelang & pembagian hasil pemberesan harta pailit",
+        ctaTitle: "Jangan Biarkan Hak Tagih Anda Kedaluwarsa",
+        ctaDesc: "Konsultasikan posisi dokumen piutang perusahaan atau usaha Anda sekarang. Tim Advokat Ardatama Law Firm siap merancang langkah hukum paling efisien untuk memulihkan dana Anda.",
+        ctaFormBtn: "Isi Formulir Evaluasi Piutang"
+      },
+      en: {
+        brandSub: "Legal Debt Collection Services",
+        navHome: "Home", navServices: "Services", navTeam: "Our Team", navContact: "Contact",
+        marqueeText: "Welcome to the Trusted Legal Debt Collection Website — Ardatama Law Firm | Legal Debt Recovery Solutions for SMEs & Corporations",
+        srvTag: "ASSET & CREDITOR RECEIVABLE RECOVERY STRATEGY",
+        srvMainTitle: "Turn Overdue Receivables Into Guaranteed Payment Through Formal Legal Instruments.",
+        srvMainSub: "Long-overdue receivables drain cash flow and stall your business growth. Ardatama Law Firm delivers a structured legal escalation—from diplomatic legal notices to Commercial Court enforcement—with zero legal risk to your company.",
+        badge1: "STAGE 01 — NON-LITIGATION",
+        s1Title: "Legal Collection & Measured Somasi",
+        s1Desc: "Debtors often ignore internal reminders yet respond immediately upon receiving a formal legal notice from a law firm. We take over collection communications firmly while safeguarding your corporate reputation.",
+        s1b1: "Evidentiary audit of Invoices, POs, Commercial Contracts, and Cheques",
+        s1b2: "Issuance of Formal Legal Notices (Somasi) outlining legal consequences",
+        s1b3: "Drafting legally binding Settlement & Repayment Schedule Agreements",
+        badge2: "STAGE 02 — CIVIL LITIGATION",
+        s2Title: "Breach of Contract Lawsuit & Asset Attachment",
+        s2Desc: "When debtors act in bad faith and stall payments, we file District Court lawsuits to freeze debtor assets so they cannot be transferred before your debt is fully settled.",
+        s2b1: "Small Claim Court filings for rapid SME receivable resolution",
+        s2b2: "Ordinary Civil Lawsuits for high-value commercial disputes",
+        s2b3: "Conservatory Attachment (Conservatoir Beslag) over debtor accounts & properties",
+        badge3: "STAGE 03 — COMMERCIAL COURT",
+        s3Title: "PKPU Court Petition Representation",
+        s3Desc: "The most decisive legal instrument to compel corporate or individual debtors to disclose their finances and propose a binding repayment plan under Supervisory Judge oversight.",
+        s3b1: "Drafting & filing PKPU Petitions at the Commercial Court",
+        s3b2: "Representing clients in Creditors' Meetings, debt verification, and voting",
+        s3b3: "Securing Court Ratification (Homologation) with direct executory power",
+        badge4: "STAGE 04 — BANKRUPTCY EXECUTION",
+        s4Title: "Bankruptcy Petition & Estate Liquidation",
+        s4Desc: "When debtors default or breach a PKPU settlement, we represent you in bankruptcy proceedings to ensure all debtor assets are fairly liquidated by the Receiver.",
+        s4b1: "Proving bankruptcy requirements (matured debt & minimum two creditors)",
+        s4b2: "Filing claims & protecting secured/unsecured creditor rights before the Receiver",
+        s4b3: "Monitoring asset auctions & distribution of bankruptcy estate proceeds",
+        ctaTitle: "Do Not Let Your Legal Claim Expire",
+        ctaDesc: "Consult your company's receivable documents today. Ardatama Law Firm Advocates are ready to design the most efficient legal strategy to recover your funds.",
+        ctaFormBtn: "Fill Receivable Evaluation Form"
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem('ardatama_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      const btnId = document.getElementById('btn-id');
+      const btnEn = document.getElementById('btn-en');
+      if (btnId && btnEn) {
+        btnId.classList.toggle('active', lang === 'id');
+        btnEn.classList.toggle('active', lang === 'en');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(localStorage.getItem('ardatama_lang') || 'id');
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => navMenu.classList.toggle('show'));
+      }
+    });
+  </script>
+</body>
+</html>
